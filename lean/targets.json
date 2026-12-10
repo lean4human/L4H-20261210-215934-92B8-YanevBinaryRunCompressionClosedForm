@@ -30,9 +30,9 @@
         ],
         "locator": "A090079, FORMULA, conjecture dated December 12, 2016",
         "path": "README.md",
-        "prior_credit": "Reinhard Zumkeller introduced the compression sequence in OEIS A090079 on November 20, 2003. Velin Yanev proposed the closed form on December 12, 2016. The formula uses OEIS A005811 for the run count.",
-        "revision": "153ba71743fd29779f7f9db2be0ba858061df692",
-        "sha256": "cc4c657c77b5c12a22c268a63fcf26da711fa67e27097fbb7a1988c53d081211"
+        "prior_credit": "Reinhard Zumkeller introduced the compression sequence in OEIS A090079 on November 20, 2003. Velin Yanev proposed the closed form on December 12, 2016. The formula uses OEIS A005811 for the run count. Trureturing proved the full conjecture, including the zero input, in Theorem 1.3 of Yanev’s Binary Run Compression Formula.",
+        "revision": "9ec8a4a4701056c11f3f6e5d7b7b27bc0f960413",
+        "sha256": "27e11fad6b4f85e604c2f27b7388c8c510f2db5e7492ed14bac440f4fa396cd2"
       },
       "state": "preparing",
       "target_digest": "58a8614cf855dffd637c37fc36bbe6e46b19e6fa9fdd804515962d9889fe5446"

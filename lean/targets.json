@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215934-92B8-YanevBinaryRunCompressionClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\in\\mathbb{N}$, replace every maximal block of equal digits in its binary expansion by a single copy of that digit. Let $a(n)$ be the value of the resulting binary word (OEIS A090079) and let $r(n)=\\mathrm{A005811}(n)$ be the number of blocks. Prove Yanev’s conjecture for every $n\\in\\mathbb{N}$.\n\n$$\na(n)=\\frac{2^{r(n)+1}+\\frac{1-(-1)^n}{2}-2}{3}.\n$$",
+          "title": "Yanev’s closed-form conjecture for binary run compression",
+          "value": "The formula computes the value of the compressed word from the number of binary runs and the parity of the input."
+        },
+        "zh": {
+          "statement": "对每个 $n\\in\\mathbb{N}$，将其二进制展开中每个由相同数字组成的极大连续块缩成一个该数字。记所得二进制串表示的数为 $a(n)$（OEIS A090079），连续块数为 $r(n)=\\mathrm{A005811}(n)$。证明 Yanev 的猜想对所有 $n\\in\\mathbb{N}$ 成立。\n\n$$\na(n)=\\frac{2^{r(n)+1}+\\frac{1-(-1)^n}{2}-2}{3}.\n$$",
+          "title": "Yanev 关于二进制游程压缩的闭式猜想",
+          "value": "该公式只需知道输入的二进制游程数和输入的奇偶性，就能算出压缩后的数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Velin Yanev"
+        ],
+        "locator": "A090079, FORMULA, conjecture dated December 12, 2016",
+        "path": "README.md",
+        "prior_credit": "Reinhard Zumkeller introduced the compression sequence in OEIS A090079 on November 20, 2003. Velin Yanev proposed the closed form on December 12, 2016. The formula uses OEIS A005811 for the run count.",
+        "revision": "153ba71743fd29779f7f9db2be0ba858061df692",
+        "sha256": "cc4c657c77b5c12a22c268a63fcf26da711fa67e27097fbb7a1988c53d081211"
+      },
+      "state": "preparing",
+      "target_digest": "58a8614cf855dffd637c37fc36bbe6e46b19e6fa9fdd804515962d9889fe5446"
+    }
+  }
 }

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\in\\mathbb{N}$, replace every maximal block of equal digits in its binary expansion by a single copy of that digit. Let $a(n)$ be the value of the resulting binary word (OEIS A090079) and let $r(n)=\\mathrm{A005811}(n)$ be the number of blocks. Prove Yanev’s conjecture for every $n\\in\\mathbb{N}$.",
+      "id": "natural-input",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat,\n    let blocks := (Nat.digits 2 n).splitBy (· == ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\in\\mathbb{N}$, replace every maximal block of equal digits in its binary expansion by a single copy of that digit. Let $a(n)$ be the value of the resulting binary word (OEIS A090079) and let $r(n)=\\mathrm{A005811}(n)$ be the number of blocks. Prove Yanev’s conjecture for every $n\\in\\mathbb{N}$.",
+      "id": "literal-compression",
+      "lean_fragment": "    let blocks := (Nat.digits 2 n).splitBy (· == ·)\n    3 * Nat.ofDigits 2 (blocks.map List.head!) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\in\\mathbb{N}$, replace every maximal block of equal digits in its binary expansion by a single copy of that digit. Let $a(n)$ be the value of the resulting binary word (OEIS A090079) and let $r(n)=\\mathrm{A005811}(n)$ be the number of blocks. Prove Yanev’s conjecture for every $n\\in\\mathbb{N}$.",
+      "id": "run-count",
+      "lean_fragment": "    let blocks := (Nat.digits 2 n).splitBy (· == ·)\n    3 * Nat.ofDigits 2 (blocks.map List.head!) =\n      2 ^ (blocks.length + 1) + n % 2 - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\frac{2^{r(n)+1}+\\frac{1-(-1)^n}{2}-2}{3}.\n$$",
+      "id": "closed-form",
+      "lean_fragment": "  ∀ n : Nat,\n    let blocks := (Nat.digits 2 n).splitBy (· == ·)\n    3 * Nat.ofDigits 2 (blocks.map List.head!) =\n      2 ^ (blocks.length + 1) + n % 2 - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n>0$, use the binary expansion without leading zeros. At $n=0$, take the empty word and set $a(0)=r(0)=0$.",
+      "id": "zero-and-canonical-digits",
+      "lean_fragment": "  ∀ n : Nat,\n    let blocks := (Nat.digits 2 n).splitBy (· == ·)\n    3 * Nat.ofDigits 2 (blocks.map List.head!) =\n      2 ^ (blocks.length + 1) + n % 2 - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parity term $\\frac{1-(-1)^n}{2}$ equals $n\\bmod 2$. Multiplying by three gives the Lean target $3a(n)=2^{r(n)+1}+(n\\bmod 2)-2$.",
+      "id": "parity-and-clearing",
+      "lean_fragment": "    3 * Nat.ofDigits 2 (blocks.map List.head!) =\n      2 ^ (blocks.length + 1) + n % 2 - 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ec8a4a4701056c11f3f6e5d7b7b27bc0f960413",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the complete equality on natural numbers by multiplying the original formula by three. The empty binary word represents zero, and the remainder modulo two gives the parity contribution.",
+      "credit": "Reinhard Zumkeller introduced OEIS sequence A090079 on November 20, 2003. Velin Yanev proposed the closed form on December 12, 2016. Trureturing proved the conjecture for every natural number, including zero, in Theorem 1.3 of Yanev’s Binary Run Compression Formula.",
+      "motivation": "Yanev’s conjecture asks whether the value produced by binary run compression can be computed from the number of runs and the parity of the original input.",
+      "statement": "For each $n\\in\\mathbb{N}$, replace every maximal block of equal digits in its binary expansion by a single copy of that digit. Let $a(n)$ be the value of the resulting binary word (OEIS A090079) and let $r(n)=\\mathrm{A005811}(n)$ be the number of blocks. Prove Yanev’s conjecture for every $n\\in\\mathbb{N}$.\n\n$$\na(n)=\\frac{2^{r(n)+1}+\\frac{1-(-1)^n}{2}-2}{3}.\n$$",
+      "title": "Yanev’s closed-form conjecture for binary run compression"
+    },
+    "zh": {
+      "contribution": "将原等式两边乘以三，在自然数中表述完整猜想。零用空的二进制串表示，奇偶项用输入除以二的余数表示。",
+      "credit": "Reinhard Zumkeller 于 2003 年 11 月 20 日建立 OEIS 数列 A090079。Velin Yanev 于 2016 年 12 月 12 日提出闭式猜想。Trureturing 在《Yanev 的二进制游程压缩公式》定理 1.3 中证明了含零的完整猜想。",
+      "motivation": "Yanev 的猜想问，能否仅凭原输入的二进制游程数和奇偶性，算出压缩后数字串所表示的数。",
+      "statement": "对每个 $n\\in\\mathbb{N}$，将其二进制展开中每个由相同数字组成的极大连续块缩成一个该数字。记所得二进制串表示的数为 $a(n)$（OEIS A090079），连续块数为 $r(n)=\\mathrm{A005811}(n)$。证明 Yanev 的猜想对所有 $n\\in\\mathbb{N}$ 成立。\n\n$$\na(n)=\\frac{2^{r(n)+1}+\\frac{1-(-1)^n}{2}-2}{3}.\n$$",
+      "title": "Yanev 关于二进制游程压缩的闭式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215934-92B8-YanevBinaryRunCompressionClosedForm",
+  "review_scope": {
+    "boundary_cases": "Index zero is included. Its empty word has zero runs and zero compressed value. With zero parity, the power of two cancels the subtracted two.",
+    "correspondence": {
+      "conclusion": "Three times the compressed value equals two raised to the run count increased by one, plus the parity indicator, minus two.",
+      "correspondence": "The parity indicator equals the remainder by two. The power of two is at least two, so the natural-number subtraction implements exact subtraction. Clearing the outer denominator preserves the equality in both directions.",
+      "definitions": "Canonical base-two digits are split into maximal equal-digit blocks. Counting blocks gives the run count. Reading one digit from each block gives the compressed value.",
+      "hypotheses": "The input is an arbitrary natural number. Positive inputs use the canonical expansion and zero uses the empty sequence of digits.",
+      "reviewer": "site-review-e4rqB0jfibXwKWEOSy1G1E_QJjYaGTAS1eI44vbQyiI",
+      "scope": "The frozen target covers the complete conjecture posed by Yanev in the FORMULA section, including the zero index. The fixed Trureturing Blueprint credits its solution to Theorem 1.3, whose two definitions and alternating-word argument support the proof.",
+      "source_statement": "Velin Yanev’s conjecture in the FORMULA section of OEIS A090079 asserts the closed form for the binary run compression sequence."
+    },
+    "dependencies": "The target uses the Mathlib digit and equal-block splitting modules. The fixed Trureturing theorem uses these same definitions and supplies the proof after unfolding them.",
+    "domains": "The input, digits, block count, compressed value and remainder are represented using natural numbers. The displayed parity expression is evaluated with ordinary integer arithmetic.",
+    "nonvacuity": "Every natural input gives a concrete equality. Zero gives two sides equal to zero, and one gives two sides equal to three in Lean.",
+    "preparer": "site-publication-9ec8a4a4701056c11f3f6e5d7b7b27bc0f960413",
+    "reviewer": "site-review-e4rqB0jfibXwKWEOSy1G1E_QJjYaGTAS1eI44vbQyiI",
+    "source_sha256": "27e11fad6b4f85e604c2f27b7388c8c510f2db5e7492ed14bac440f4fa396cd2",
+    "target_digest": "58a8614cf855dffd637c37fc36bbe6e46b19e6fa9fdd804515962d9889fe5446"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Velin Yanev"
+    ],
+    "locator": "A090079, FORMULA, conjecture dated December 12, 2016",
+    "path": "README.md",
+    "prior_credit": "Reinhard Zumkeller introduced the compression sequence in OEIS A090079 on November 20, 2003. Velin Yanev proposed the closed form on December 12, 2016. The formula uses OEIS A005811 for the run count. Trureturing proved the full conjecture, including the zero input, in Theorem 1.3 of Yanev’s Binary Run Compression Formula.",
+    "revision": "9ec8a4a4701056c11f3f6e5d7b7b27bc0f960413",
+    "sha256": "27e11fad6b4f85e604c2f27b7388c8c510f2db5e7492ed14bac440f4fa396cd2"
+  },
+  "source_digest": "27e11fad6b4f85e604c2f27b7388c8c510f2db5e7492ed14bac440f4fa396cd2",
+  "sources": {
+    "README.md": {
+      "sha256": "27e11fad6b4f85e604c2f27b7388c8c510f2db5e7492ed14bac440f4fa396cd2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Lemmas\nimport Mathlib.Data.List.SplitBy\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat,\n    let blocks := (Nat.digits 2 n).splitBy (· == ·)\n    3 * Nat.ofDigits 2 (blocks.map List.head!) =\n      2 ^ (blocks.length + 1) + n % 2 - 2\n",
+    "state": "preparing",
+    "target_digest": "58a8614cf855dffd637c37fc36bbe6e46b19e6fa9fdd804515962d9889fe5446"
+  },
+  "target_id": "proposition"
+}

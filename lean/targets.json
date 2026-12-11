@@ -24,6 +24,30 @@
           "value": "该公式只需知道输入的二进制游程数和输入的奇偶性，就能算出压缩后的数值。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is included. Its empty word has zero runs and zero compressed value. With zero parity, the power of two cancels the subtracted two.",
+        "correspondence": {
+          "conclusion": "Three times the compressed value equals two raised to the run count increased by one, plus the parity indicator, minus two.",
+          "correspondence": "The parity indicator equals the remainder by two. The power of two is at least two, so the natural-number subtraction implements exact subtraction. Clearing the outer denominator preserves the equality in both directions.",
+          "definitions": "Canonical base-two digits are split into maximal equal-digit blocks. Counting blocks gives the run count. Reading one digit from each block gives the compressed value.",
+          "hypotheses": "The input is an arbitrary natural number. Positive inputs use the canonical expansion and zero uses the empty sequence of digits.",
+          "reviewer": "site-review-e4rqB0jfibXwKWEOSy1G1E_QJjYaGTAS1eI44vbQyiI",
+          "scope": "The frozen target covers the complete conjecture posed by Yanev in the FORMULA section, including the zero index. The fixed Trureturing Blueprint credits its solution to Theorem 1.3, whose two definitions and alternating-word argument support the proof.",
+          "source_statement": "Velin Yanev’s conjecture in the FORMULA section of OEIS A090079 asserts the closed form for the binary run compression sequence."
+        },
+        "dependencies": "The target uses the Mathlib digit and equal-block splitting modules. The fixed Trureturing theorem uses these same definitions and supplies the proof after unfolding them.",
+        "domains": "The input, digits, block count, compressed value and remainder are represented using natural numbers. The displayed parity expression is evaluated with ordinary integer arithmetic.",
+        "evidence": {
+          "audit_sha256": "1f9e70d30bc27b42a96129571e5e7a8e556075862ab9c6ad49b6b091255e0c39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "14b293c8ab1b9bf501e524489e4d461a35f687a3390e452049db8eed25e62ed7"
+        },
+        "nonvacuity": "Every natural input gives a concrete equality. Zero gives two sides equal to zero, and one gives two sides equal to three in Lean.",
+        "preparer": "site-publication-9ec8a4a4701056c11f3f6e5d7b7b27bc0f960413",
+        "reviewer": "site-review-e4rqB0jfibXwKWEOSy1G1E_QJjYaGTAS1eI44vbQyiI",
+        "source_sha256": "27e11fad6b4f85e604c2f27b7388c8c510f2db5e7492ed14bac440f4fa396cd2",
+        "target_digest": "58a8614cf855dffd637c37fc36bbe6e46b19e6fa9fdd804515962d9889fe5446"
+      },
       "source": {
         "authors": [
           "Velin Yanev"
@@ -34,7 +58,7 @@
         "revision": "9ec8a4a4701056c11f3f6e5d7b7b27bc0f960413",
         "sha256": "27e11fad6b4f85e604c2f27b7388c8c510f2db5e7492ed14bac440f4fa396cd2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58a8614cf855dffd637c37fc36bbe6e46b19e6fa9fdd804515962d9889fe5446"
     }
   }

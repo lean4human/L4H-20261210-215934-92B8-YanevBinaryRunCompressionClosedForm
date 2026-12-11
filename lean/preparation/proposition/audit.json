@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero belongs to Nat and uses the empty digit list. One is also in the domain and uses the one-bit word.",
+      "clause": "natural-input",
+      "conclusion": "The equality is asserted for the same arbitrary input used to form the maximal equal-digit blocks.",
+      "definitions": "The single input determines both the binary expansion and its compressed value through one shared list of blocks.",
+      "dependencies": "The proof obligation uses natural numbers and the Mathlib digit and splitting operations named in the frozen target.",
+      "hypotheses": "Every natural input is allowed. The definition of the binary word at positive inputs is a convention for computing that word.",
+      "nonvacuity": "The quantified type has inhabitants, including zero and one. The absence of an implication gives a concrete assertion at both.",
+      "quantifiers": "The source statement repeats the universal quantifier. The Lean binder ranges over the entire type of natural numbers.",
+      "scope_and_credit": "Yanev posed the formula over the natural indices of A090079. The entry has offset zero, as reflected in the frozen quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty group list produces an empty word with value zero. A positive one-block input produces the base-two value one.",
+      "clause": "literal-compression",
+      "conclusion": "The value formed from the heads of the groups is the compressed value on the left side of the equality, multiplied by three.",
+      "definitions": "Boolean equality groups adjacent equal digits. Every group is nonempty and constant, so taking its first digit retains one copy of the common digit.",
+      "dependencies": "Nat.digits and Nat.ofDigits share little-endian order. Reversal preserves block count and reverses the compressed word, so this convention gives the source value.",
+      "hypotheses": "Positive inputs are represented canonically in base two. The target uses the two fixed base-two operations and imposes no premise on the input.",
+      "nonvacuity": "For the OEIS example, one hundred has four consecutive blocks and compresses to the word one-zero-one-zero, whose value is ten.",
+      "quantifiers": "For each natural input, the compressed value is a specific function of that input under the fixed digit conventions.",
+      "scope_and_credit": "This is the map defined in the NAME of Zumkeller’s sequence. It supplies the value in the closed-form conjecture attributed to Yanev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero there are no blocks and the A005811 Gray-code bit count is zero. A positive input has at least one digit and at least one block.",
+      "clause": "run-count",
+      "conclusion": "The exponent is one plus the block-list length, which matches one plus the value of A005811 at the same input.",
+      "definitions": "The length of the list of maximal equal-digit blocks counts the runs. Reversing the binary digit order preserves that length.",
+      "dependencies": "The same Mathlib splitBy list determines the compressed word and the count. The OEIS cross-reference identifies A005811 with the run count.",
+      "hypotheses": "The target requires a natural input and fixes the base at two. It introduces no condition on the run count.",
+      "nonvacuity": "One has a single block and one hundred has four. These inputs distinguish the block count from the total digit count.",
+      "quantifiers": "Every natural input has a block count derived from its own binary expansion. This count is determined before any arithmetic is applied.",
+      "scope_and_credit": "The FORMULA line uses A005811 as the exponent parameter. The run count is a definition used by this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the power is two and the remainder is zero, leaving the right side zero. At one the two sides are both three.",
+      "clause": "closed-form",
+      "conclusion": "The frozen Lean formula is the displayed equality multiplied by three, after replacing the integer parity indicator by remainder modulo two.",
+      "definitions": "The power exponent is the run count plus one. The inner fraction takes the parity indicator value and the outer fraction divides the whole numerator by three.",
+      "dependencies": "The conversion uses only the parity of the integer power of negative one, remainder modulo two, and exact arithmetic with denominator three.",
+      "hypotheses": "The equality needs only the fixed input and digit conventions. Equivalence uses that the power of two is at least two, so subtraction by two is exact.",
+      "nonvacuity": "The even and odd cases both occur. At two the numerator is six and the compressed value is two, while at one the numerator is three.",
+      "quantifiers": "The preceding universal quantifier applies to this equality at every natural input, with the same input used throughout both sides.",
+      "scope_and_credit": "Velin Yanev posed this formula in December 2016. Theorem 1.3 of the fixed Trureturing Blueprint proves the same complete equality, including zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source sequence begins at index zero with value zero. The linked A005811 description identifies the Gray-code bit count, which is zero for the zero input.",
+      "clause": "zero-and-canonical-digits",
+      "conclusion": "Using the empty word at zero makes the block count and compressed value zero, so the closed form has the zero value listed by OEIS.",
+      "definitions": "The positive binary representation has no leading zero. At zero the empty digit list has no blocks and decodes to zero.",
+      "dependencies": "The empty-list behavior of Nat.digits and Nat.ofDigits and the empty split result account for the zero case inside the frozen target.",
+      "hypotheses": "Positivity appears in the rule for choosing the representation. The outer Lean quantifier includes zero and has no positivity premise.",
+      "nonvacuity": "Zero gives an actual input to the theorem. Positive inputs such as two still supply nonempty lists and ordinary base-two values.",
+      "quantifiers": "The positive and zero conventions jointly cover the natural domain. The zero convention is part of the universal claim.",
+      "scope_and_credit": "The zero convention reconciles the OEIS offset, initial value and A005811 interpretation with the Mathlib representation. Theorem 1.3 expressly covers zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the parity contribution vanishes and subtracting two gives zero. At one the parity contribution supplies one.",
+      "clause": "parity-and-clearing",
+      "conclusion": "Multiplying the displayed equality by three yields the Lean equality and allows division by three in the reverse direction.",
+      "definitions": "The integer power of negative one is one on even inputs and negative one on odd inputs. The displayed inner fraction is therefore the remainder by two.",
+      "dependencies": "Only the arithmetic parity identity, cancellation by three, and the nonnegativity of the numerator enter this correspondence.",
+      "hypotheses": "The divisor three is positive and the power of two is at least two. These facts license clearing the denominator and using natural subtraction.",
+      "nonvacuity": "Inputs one and two realize both values of the parity term. Both give a well-defined output of the operation and equality.",
+      "quantifiers": "For every natural input there are two parity cases. The remainder and exponent are evaluated at precisely that input.",
+      "scope_and_credit": "The parity expression is written in Yanev’s original formula. The fixed formal solution proves its remainder-based presentation in the same direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14b293c8ab1b9bf501e524489e4d461a35f687a3390e452049db8eed25e62ed7",
+  "repository": "lean4human/L4H-20261210-215934-92B8-YanevBinaryRunCompressionClosedForm",
+  "reviewer_operation": "site-review-e4rqB0jfibXwKWEOSy1G1E_QJjYaGTAS1eI44vbQyiI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A090079 NAME defines the compression and the single conjecture in FORMULA identifies its value through A005811 and the parity of the input. The revision 4 manuscript gives the natural-number domain, the positive digit convention, the zero value, and the original formula with its denominator. The frozen Lean target implements those definitions and asserts the same equality after clearing the denominator. The COMMENTS properties and the Blueprint proof ingredients have their own scopes.",
+  "source_digest": "27e11fad6b4f85e604c2f27b7388c8c510f2db5e7492ed14bac440f4fa396cd2",
+  "target_id": "proposition"
+}
